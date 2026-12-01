@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-site-log-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-site-log-check-hero-en-light.webp" width="100%" alt="Banner de dsh-site-log-check: a la izquierda, el nombre, la propuesta de valor y las 14 reglas con cláusula citada; a la derecha, el carril de días del periodo de supervisión — dos registros apilados el 2026-03-01, cuatro días huecos del 03-02 al 03-05, SL-001 marcado warn y SL-002 con cuatro hallazgos info; abajo, la tarjeta real de hallazgo (dos registros con fecha 2026-03-01) y la lista skipped (12: 7 comprobaciones que no pueden ejecutarse por falta de material y 5 que se ejecutaron sin diferencias); una lista de diferencias vacía no lo es todo y la decisión queda en manos de quien revisa">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-light.webp" width="100%" alt="Banner de dsh-site-log-check: a la izquierda, el nombre, la propuesta de valor y las 14 reglas con cláusula citada; a la derecha, el carril de días del periodo de supervisión — dos registros apilados el 2026-03-01, cuatro días huecos del 03-02 al 03-05, SL-001 marcado warn y SL-002 con cuatro hallazgos info; abajo, la tarjeta real de hallazgo (dos registros con fecha 2026-03-01) y la lista skipped (12: 7 comprobaciones que no pueden ejecutarse por falta de material y 5 que se ejecutaron sin diferencias); una lista de diferencias vacía no lo es todo y la decisión queda en manos de quien revisa">
 </picture>
 
 # dsh-site-log-check
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-site-log-check
 **Límite:** este plugin comprueba la **continuidad del registro diario de supervisión y la cobertura de los registros de supervisión en sitio** de una obra —el ámbito de la supervisión de obra (工程监理)—. No es `dsh-archive-check` (que comprueba si los registros del proyecto están completos para su archivo), no es `dsh-hazplan-check` (que comprueba las secciones del plan de una parte de obra peligrosa) ni es un inspector de seguridad en obra. Lee una exportación legible por máquina de los registros de la propia oficina de supervisión e informa de desajustes literales frente a las cláusulas citadas.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-site-log-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-site-log-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-site-log-check: tres carriles de evidencia (logs[], keyWorks[], onsite[]) apilados sobre una única regla de días del periodo de supervisión; el carril logs[] dibuja dos registros el 03-01 y cuatro días ausentes del 03-02 al 03-05 tras las compuertas SL-001 / SL-002 / SL-003…SL-007; keyWorks[] es la lista declarada y onsite[] la forma del registro, con SL-008 / SL-012 y SL-009 / SL-010 / SL-011 / SL-014; los puentes discontinuos entre carriles son SL-012 (nombre declarado frente a nombre del registro) y SL-013 (declaración de supervisión en sitio del registro diario frente al registro del mismo día); los carriles confluyen en issues[] y skipped[], y una ejecución del quickstart da 1 warn + 4 info con 12 skipped — 7 que no pudieron ejecutarse y 5 que se ejecutaron sin diferencias">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-site-log-check: tres carriles de evidencia (logs[], keyWorks[], onsite[]) apilados sobre una única regla de días del periodo de supervisión; el carril logs[] dibuja dos registros el 03-01 y cuatro días ausentes del 03-02 al 03-05 tras las compuertas SL-001 / SL-002 / SL-003…SL-007; keyWorks[] es la lista declarada y onsite[] la forma del registro, con SL-008 / SL-012 y SL-009 / SL-010 / SL-011 / SL-014; los puentes discontinuos entre carriles son SL-012 (nombre declarado frente a nombre del registro) y SL-013 (declaración de supervisión en sitio del registro diario frente al registro del mismo día); los carriles confluyen en issues[] y skipped[], y una ejecución del quickstart da 1 warn + 4 info con 12 skipped — 7 que no pudieron ejecutarse y 5 que se ejecutaron sin diferencias">
 </picture>
 
-![dsh-site-log-check: ejecución real de terminal](docs/assets/dsh-site-log-check-demo.gif)
+![dsh-site-log-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

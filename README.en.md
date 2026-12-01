@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-site-log-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-site-log-check-hero-en-light.webp" width="100%" alt="dsh-site-log-check hero: left, the plugin name, its value and 14 cited rules; right, the supervision-period day rail — two stacked logs on 2026-03-01, four hollow missing days from 03-02 to 03-05, SL-001 flagged warn and SL-002 reporting four info findings; below, the real finding card (two logs dated 2026-03-01) and the skipped list (12: 7 checks that cannot run for missing material, 5 that ran with no difference); an empty issue list is not all clear and the reviewer decides">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-light.webp" width="100%" alt="dsh-site-log-check hero: left, the plugin name, its value and 14 cited rules; right, the supervision-period day rail — two stacked logs on 2026-03-01, four hollow missing days from 03-02 to 03-05, SL-001 flagged warn and SL-002 reporting four info findings; below, the real finding card (two logs dated 2026-03-01) and the skipped list (12: 7 checks that cannot run for missing material, 5 that ran with no difference); an empty issue list is not all clear and the reviewer decides">
 </picture>
 
 # dsh-site-log-check
@@ -45,8 +45,8 @@ dsh plugin --profile <name> add dsh-site-log-check
 **Boundary:** this plugin checks the **continuity of the daily supervision log and the coverage of on-site supervision records** for a construction project — the site-supervision domain (engineering supervision). It is not `dsh-archive-check` (which checks whether project records are complete for archiving), not `dsh-hazplan-check` (which checks the sections of a plan for a hazardous sub-project), and not a site-safety inspector. It reads a machine-readable export of the supervision office's own records and reports literal mismatches against cited clauses.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-site-log-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-site-log-check-flow-v5-light.svg" width="100%" alt="dsh-site-log-check structure: three evidence swimlanes (logs[], keyWorks[], onsite[]) stacked over one supervision-period day ruler; the logs[] lane draws two logs on 03-01 and four missing days from 03-02 to 03-05 behind the SL-001 / SL-002 / SL-003…SL-007 gates; keyWorks[] is the declared list and onsite[] the record shape, with SL-008 / SL-012 and SL-009 / SL-010 / SL-011 / SL-014; the dashed cross-lane bridges are SL-012 (declared name vs record name) and SL-013 (a log's on-site claim vs the same-day record); the lanes aggregate into issues[] and skipped[], and one quickstart run gives 1 warn + 4 info with 12 skipped — 7 that could not run and 5 that ran with no difference">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-flow-v5-light.svg" width="100%" alt="dsh-site-log-check structure: three evidence swimlanes (logs[], keyWorks[], onsite[]) stacked over one supervision-period day ruler; the logs[] lane draws two logs on 03-01 and four missing days from 03-02 to 03-05 behind the SL-001 / SL-002 / SL-003…SL-007 gates; keyWorks[] is the declared list and onsite[] the record shape, with SL-008 / SL-012 and SL-009 / SL-010 / SL-011 / SL-014; the dashed cross-lane bridges are SL-012 (declared name vs record name) and SL-013 (a log's on-site claim vs the same-day record); the lanes aggregate into issues[] and skipped[], and one quickstart run gives 1 warn + 4 info with 12 skipped — 7 that could not run and 5 that ran with no difference">
 </picture>
 
 ## Three-step setup
@@ -144,7 +144,7 @@ The pack has no `error`-level rule; the reason is in "Standards it follows".
 
 ### Examples
 
-![dsh-site-log-check: real terminal run](docs/assets/dsh-site-log-check-demo.gif)
+![dsh-site-log-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

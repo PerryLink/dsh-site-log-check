@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-site-log-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-site-log-check-hero-zh-light.webp" width="100%" alt="dsh-site-log-check 横幅：左侧是插件名、价值句与 14 条带条款出处的规则；右侧是监理服务期日历轨——2026-03-01 叠放两条日志，03-02 至 03-05 四个空格缺日，SL-001 判 warn、SL-002 报出 4 条 info；下方是真实判定卡（2026-03-01 出现 2 条日志）与 skipped 清单（12 条：7 条材料缺项无法执行、5 条已执行无差异）；空 issues 不等于没问题，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-zh-light.webp" width="100%" alt="dsh-site-log-check 横幅：左侧是插件名、价值句与 14 条带条款出处的规则；右侧是监理服务期日历轨——2026-03-01 叠放两条日志，03-02 至 03-05 四个空格缺日，SL-001 判 warn、SL-002 报出 4 条 info；下方是真实判定卡（2026-03-01 出现 2 条日志）与 skipped 清单（12 条：7 条材料缺项无法执行、5 条已执行无差异）；空 issues 不等于没问题，结论留给审核人">
 </picture>
 
 # dsh-site-log-check
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-site-log-check
 
 ## 它是什么
 
-![dsh-site-log-check 真实终端运行](docs/assets/dsh-site-log-check-demo.gif)
+![dsh-site-log-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -49,8 +49,8 @@ dsh plugin --profile <name> add dsh-site-log-check
 **边界：** 本插件核对一个施工项目的**日常监理日志的连续性以及现场监理记录的覆盖情况**——即工程监理领域。它不是 `dsh-archive-check`（该插件核对项目记录在归档层面是否齐备），不是 `dsh-hazplan-check`（该插件核对危险性较大分部分项工程专项方案的章节），也不是现场安全检查员。它读取监理机构自身记录的机器可读导出，报出与所引条款之间的字面差异。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-site-log-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-site-log-check-flow-v5-light.svg" width="100%" alt="dsh-site-log-check 结构图：三条证据泳道（logs[]、keyWorks[]、onsite[]）叠在同一条监理服务期日历尺上；logs[] 泳道画出 03-01 两条日志与 03-02 至 03-05 四个缺日，挂着 SL-001 / SL-002 / SL-003…007 三道闸；keyWorks[] 是声明的清单，onsite[] 是旁站记录形状，分别挂着 SL-008、SL-012 与 SL-009 / SL-010 / SL-011 / SL-014；跨泳道虚线是 SL-012（清单与记录名称对应）和 SL-013（日志旁站声明与当日记录对应）；三条泳道汇入 issues[] 与 skipped[]，样例一次运行 1 warn + 4 info、12 skipped，其中 7 条无法执行、5 条已执行无差异">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-flow-v5-light.svg" width="100%" alt="dsh-site-log-check 结构图：三条证据泳道（logs[]、keyWorks[]、onsite[]）叠在同一条监理服务期日历尺上；logs[] 泳道画出 03-01 两条日志与 03-02 至 03-05 四个缺日，挂着 SL-001 / SL-002 / SL-003…007 三道闸；keyWorks[] 是声明的清单，onsite[] 是旁站记录形状，分别挂着 SL-008、SL-012 与 SL-009 / SL-010 / SL-011 / SL-014；跨泳道虚线是 SL-012（清单与记录名称对应）和 SL-013（日志旁站声明与当日记录对应）；三条泳道汇入 issues[] 与 skipped[]，样例一次运行 1 warn + 4 info、12 skipped，其中 7 条无法执行、5 条已执行无差异">
 </picture>
 
 ## 三步上手

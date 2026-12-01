@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-site-log-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-site-log-check-hero-en-light.webp" width="100%" alt="dsh-site-log-check बैनर: बाईं ओर नाम, मूल्य और अनुच्छेद-सहित 14 नियम; दाईं ओर पर्यवेक्षण-अवधि की दिन-पट्टी — 2026-03-01 पर दो लॉग, 03-02 से 03-05 तक चार खाली दिन, SL-001 warn और SL-002 के चार info निष्कर्ष; नीचे वास्तविक निष्कर्ष कार्ड (2026-03-01 को दो लॉग) और skipped सूची (12: 7 जाँचें सामग्री के अभाव में नहीं चलीं, 5 बिना अंतर के चलीं); खाली issues का अर्थ «सब ठीक» नहीं, निर्णय समीक्षक का">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-light.webp" width="100%" alt="dsh-site-log-check बैनर: बाईं ओर नाम, मूल्य और अनुच्छेद-सहित 14 नियम; दाईं ओर पर्यवेक्षण-अवधि की दिन-पट्टी — 2026-03-01 पर दो लॉग, 03-02 से 03-05 तक चार खाली दिन, SL-001 warn और SL-002 के चार info निष्कर्ष; नीचे वास्तविक निष्कर्ष कार्ड (2026-03-01 को दो लॉग) और skipped सूची (12: 7 जाँचें सामग्री के अभाव में नहीं चलीं, 5 बिना अंतर के चलीं); खाली issues का अर्थ «सब ठीक» नहीं, निर्णय समीक्षक का">
 </picture>
 
 # dsh-site-log-check
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-site-log-check
 **सीमा:** यह प्लगइन एक निर्माण परियोजना के **दैनिक पर्यवेक्षण लॉग की निरंतरता और स्थल-पर्यवेक्षण रिकॉर्ड की व्याप्ति** की जाँच करता है — अर्थात्工程监理 का क्षेत्र। यह `dsh-archive-check` नहीं है (वह जाँचता है कि परियोजना अभिलेख संग्रहण के लिए पूरे हैं या नहीं), `dsh-hazplan-check` नहीं है (वह किसी संकटग्रस्त उप-परियोजना की योजना के अनुभाग जाँचता है), और न ही स्थल-सुरक्षा निरीक्षक है। यह पर्यवेक्षण कार्यालय के अपने अभिलेखों का मशीन-पठनीय निर्यात पढ़ता है और उद्धृत धाराओं के सामने शाब्दिक असंगतियाँ दर्ज करता है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-site-log-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-site-log-check-flow-v5-light.svg" width="100%" alt="dsh-site-log-check संरचना: तीन साक्ष्य-पट्टियाँ (logs[], keyWorks[], onsite[]) एक ही पर्यवेक्षण-अवधि दिन-पैमाने पर; logs[] पट्टी 03-01 पर दो लॉग और 03-02 से 03-05 तक चार अनुपस्थित दिन दिखाती है, SL-001 / SL-002 / SL-003…SL-007 द्वारों के साथ; keyWorks[] घोषित सूची है और onsite[] अभिलेख का आकार, जिन पर SL-008 / SL-012 और SL-009 / SL-010 / SL-011 / SL-014 हैं; पट्टियों के बीच बिंदुदार पुल SL-012 (घोषित नाम बनाम अभिलेख नाम) और SL-013 (लॉग का स्थल-पर्यवेक्षण दावा बनाम उसी दिन का अभिलेख) हैं; पट्टियाँ issues[] और skipped[] में मिलती हैं, और quickstart की एक बार में 1 warn + 4 info तथा 12 skipped मिलते हैं — 7 नहीं चल सकीं और 5 बिना अंतर के चलीं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-flow-v5-light.svg" width="100%" alt="dsh-site-log-check संरचना: तीन साक्ष्य-पट्टियाँ (logs[], keyWorks[], onsite[]) एक ही पर्यवेक्षण-अवधि दिन-पैमाने पर; logs[] पट्टी 03-01 पर दो लॉग और 03-02 से 03-05 तक चार अनुपस्थित दिन दिखाती है, SL-001 / SL-002 / SL-003…SL-007 द्वारों के साथ; keyWorks[] घोषित सूची है और onsite[] अभिलेख का आकार, जिन पर SL-008 / SL-012 और SL-009 / SL-010 / SL-011 / SL-014 हैं; पट्टियों के बीच बिंदुदार पुल SL-012 (घोषित नाम बनाम अभिलेख नाम) और SL-013 (लॉग का स्थल-पर्यवेक्षण दावा बनाम उसी दिन का अभिलेख) हैं; पट्टियाँ issues[] और skipped[] में मिलती हैं, और quickstart की एक बार में 1 warn + 4 info तथा 12 skipped मिलते हैं — 7 नहीं चल सकीं और 5 बिना अंतर के चलीं">
 </picture>
 
-![dsh-site-log-check का असली टर्मिनल रन](docs/assets/dsh-site-log-check-demo.gif)
+![dsh-site-log-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
