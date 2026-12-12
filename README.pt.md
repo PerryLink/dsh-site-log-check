@@ -11,7 +11,7 @@
 
 Um verificador do DeepSeek Harness para engenheiros de fiscalização e diretores de obra: recebe uma exportação legível por máquina do arquivo de fiscalização de uma obra e 14 regras com a cláusula citada devolvem a lista de diferenças literais — sem juízo de conformidade, sem atribuição de responsabilidade e sem alterar o original.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
