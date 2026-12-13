@@ -12,5 +12,37 @@
     "alt": "Animated dsh-site-log-check terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-site-log-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-site-log-check real tool-result card: the site_log_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine site-log check report (5 findings: 1 warn — 2 logs on 2026-03-01; 4 info — missing logs on 2026-03-02..03-05; 12 more checks listed as not-executed because the material lacks the prerequisite or they ran with no difference — every finding carries its clause source and a review suggestion)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>site_log_check</code> tool result — the input is the repo's `samples/quickstart/input/SL-001-unsafe.yaml` (site-log and supervision-record material) and the output is the tool's genuine site-log check report (5 findings: 1 warn — 2 logs on 2026-03-01; 4 info — missing logs on 2026-03-02..03-05; 12 more checks listed as not-executed because the material lacks the prerequisite or they ran with no difference — every finding carries its clause source and a review suggestion). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:41:54.989Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-tt/toolview-site-log-20261213/session.v4.jsonl",
+    "session_id": "toolview-site-log-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-tt/scripts/capture-real.mjs <token-url-file> toolview-site-log-20261213 site_log_check docs/assets/dsh-site-log-check-tool-card-2026-12-13.png capture-facts.json",
+    "input_construction": "The input is the repo's committed samples/quickstart material (SL-001-unsafe.yaml), read through the shipped tool registered by the real plugin apply(); no network. The output is the tool's real render() text (report with its 检查时间 taken at the real run).",
+    "selectors": {
+      "tool_card": "[data-tool=\"site_log_check\"]",
+      "card_state_ok": "[data-tool=\"site_log_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"site_log_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"site_log_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"site_log_check\" and the real input (the committed SL-001-unsafe.yaml material rendered as the card input JSON)",
+      "output section is the tool's real render() text: \"# dsh-site-log-check 检查结果\", the 统计 line (错误 0 · 提示 1 · 参考 4), the SL-001 duplicate-log warning and the 12 not-executed checks",
+      "the output carries the clause sources and review suggestions for every finding",
+      "input construction recorded: the material is the repo's committed samples/quickstart input; no network",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "44455f410189c5fbb319cd5b5480cab78f3760dfe17e537d5ed9b909f27dcbbe",
+    "image_bytes": 140404
   }
 ]

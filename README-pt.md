@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-light.webp" width="100%" alt="Banner do dsh-site-log-check: à esquerda, o nome, a proposta de valor e as 14 regras com cláusula citada; à direita, a faixa de dias do período de supervisão — dois registos empilhados em 2026-03-01, quatro dias vazios de 03-02 a 03-05, SL-001 marcado warn e SL-002 com quatro achados info; abaixo, o cartão real de ocorrência (dois registos com data 2026-03-01) e a lista skipped (12: 7 verificações que não podem correr por falta de material e 5 que correram sem diferenças); uma lista de diferenças vazia não significa que está tudo bem e a decisão fica com quem revê">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-site-log-check: a chamada site_log_check expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de verificação do registo de obra (5 achados: 1 warn — 2 registos em 2026-03-01; 4 info — sem registo de 2026-03-02 a 03-05; outras 12 verificações constam como não executadas por falta de material ou por terem sido executadas sem diferenças; cada achado inclui a cláusula e uma sugestão de revisão)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>site_log_check</code> — a entrada é o `samples/quickstart/input/SL-001-unsafe.yaml` do repositório (material de registo de obra e de supervisão) e a saída é relatório de verificação do registo de obra (5 achados: 1 warn — 2 registos em 2026-03-01; 4 info — sem registo de 2026-03-02 a 03-05; outras 12 verificações constam como não executadas por falta de material ou por terem sido executadas sem diferenças; cada achado inclui a cláusula e uma sugestão de revisão). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-site-log-check
 
@@ -396,6 +395,8 @@ Estrutura:
 | `rules/evidence/` | registo de verificação de cláusulas de cada citação |
 | `tests/` | vitest; cada regra tem o seu par de fixtures conforme/infrator em `tests/fixtures/<RULE>/` |
 | `samples/quickstart/` | exemplo rápido reexecutável (entrada e saída esperada) |
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-site-log-check-tool-card-2026-12-13.png`: `site_log_check` foi executada de verdade sobre o `samples/quickstart/input/SL-001-unsafe.yaml` do repositório (material de registo de obra e de supervisão) (execução local de `tool.execute()` + `tool.output.render()`; as entradas vêm das amostras `samples/quickstart` do repositório e a construção da entrada está registada no `capture.json` ao lado); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 O pacote de regras é dado, não código: edite `rules/*.yaml` para trocar o conjunto de regras sem tocar em TypeScript; o pacote é validado ao carregar, não é presumido correto. As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow): o hero é um WebP de 1440×576 em quatro variantes (zh/en × claro/escuro), o diagrama de estrutura é um SVG desenhado à mão (par claro + escuro) e ambos podem ser reexecutados sem risco; este plugin não tem interface, pelo que as figuras desenham apenas as superfícies do material, as portas das regras e os canais do relatório.
 

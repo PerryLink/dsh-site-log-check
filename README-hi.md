@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-light.webp" width="100%" alt="dsh-site-log-check बैनर: बाईं ओर नाम, मूल्य और अनुच्छेद-सहित 14 नियम; दाईं ओर पर्यवेक्षण-अवधि की दिन-पट्टी — 2026-03-01 पर दो लॉग, 03-02 से 03-05 तक चार खाली दिन, SL-001 warn और SL-002 के चार info निष्कर्ष; नीचे वास्तविक निष्कर्ष कार्ड (2026-03-01 को दो लॉग) और skipped सूची (12: 7 जाँचें सामग्री के अभाव में नहीं चलीं, 5 बिना अंतर के चलीं); खाली issues का अर्थ «सब ठीक» नहीं, निर्णय समीक्षक का">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-tool-card-2026-12-13.png" width="100%" alt="dsh-site-log-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में site_log_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और साइट-लॉग जाँच रिपोर्ट (5 findings: 1 warn — 2026-03-01 को 2 लॉग; 4 info — 2026-03-02 से 03-05 तक लॉग अनुपस्थित; 12 और जाँचें सामग्री की कमी या बिना अंतर के चलने के कारण "निष्पादित नहीं" सूचीबद्ध; हर finding के साथ clause स्रोत और समीक्षा सुझाव है)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>site_log_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी की `samples/quickstart/input/SL-001-unsafe.yaml` (साइट-लॉग और पर्यवेक्षण-रिकॉर्ड सामग्री) है और आउटपुट साइट-लॉग जाँच रिपोर्ट (5 findings: 1 warn — 2026-03-01 को 2 लॉग; 4 info — 2026-03-02 से 03-05 तक लॉग अनुपस्थित; 12 और जाँचें सामग्री की कमी या बिना अंतर के चलने के कारण "निष्पादित नहीं" सूचीबद्ध; हर finding के साथ clause स्रोत और समीक्षा सुझाव है)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-site-log-check
 
@@ -394,6 +393,8 @@ node ../scripts/sync-shared.mjs dsh-site-log-check   # ../_shared से src/sha
 | `rules/evidence/` | हर उद्धरण का धारा-सत्यापन अभिलेख |
 | `tests/` | vitest; हर नियम के `tests/fixtures/<RULE>/` में अनुपालक/उल्लंघनकारी फ़िक्स्चर जोड़ी |
 | `samples/quickstart/` | दोबारा चलाया जा सकने वाला त्वरित उदाहरण (इनपुट और अपेक्षित आउटपुट) |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-site-log-check-tool-card-2026-12-13.png`: `site_log_check` रिपॉज़िटरी की `samples/quickstart/input/SL-001-unsafe.yaml` (साइट-लॉग और पर्यवेक्षण-रिकॉर्ड सामग्री) पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट रिपॉज़िटरी के `samples/quickstart` नमूनों से हैं और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 नियम-पैक डेटा है, कोड नहीं: TypeScript छुए बिना नियम-समुच्चय बदलने के लिए `rules/*.yaml` संपादित करें; पैक लोड के समय सत्यापित होता है, मान लिया नहीं जाता। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से प्रोग्रामेटिक रूप से बनती हैं: hero 1440×576 की चार WebP किस्में (zh/en × हल्का/गहरा), संरचना-आरेख हाथ से लिखा SVG (हल्का + गहरा जोड़ी), और दोनों दोबारा चलाई जा सकती हैं; इस प्लगइन में UI नहीं है, इसलिए चित्र केवल सामग्री-सतहें, नियम-द्वार और रिपोर्ट-चैनल दिखाते हैं।
 

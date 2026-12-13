@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-zh-light.webp" width="100%" alt="dsh-site-log-check 横幅：左侧是插件名、价值句与 14 条带条款出处的规则；右侧是监理服务期日历轨——2026-03-01 叠放两条日志，03-02 至 03-05 四个空格缺日，SL-001 判 warn、SL-002 报出 4 条 info；下方是真实判定卡（2026-03-01 出现 2 条日志）与 skipped 清单（12 条：7 条材料缺项无法执行、5 条已执行无差异）；空 issues 不等于没问题，结论留给审核人">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-tool-card-2026-12-13.png" width="100%" alt="dsh-site-log-check 真实工具结果卡片：DeepSeek Harness Web UI 中 site_log_check 工具调用展开后的输入参数与工具真实返回的监理日志检查报告（5 条差异：warn 1 条——2026-03-01 出现 2 条日志；info 4 条——2026-03-02 至 03-05 无监理日志；另有 12 项检查因材料缺项或已执行无差异而列入「未执行」，每条差异都带条款出处与建议核对方向）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>site_log_check</code> 工具结果的真实渲染——输入为仓内 `samples/quickstart/input/SL-001-unsafe.yaml`（监理日志与旁站记录材料），输出是工具真实返回的监理日志检查报告（5 条差异：warn 1 条——2026-03-01 出现 2 条日志；info 4 条——2026-03-02 至 03-05 无监理日志；另有 12 项检查因材料缺项或已执行无差异而列入「未执行」，每条差异都带条款出处与建议核对方向）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-site-log-check
 
-当前版本 `0.3.9`。
+当前版本 `0.3.10`。
 
 **把监理日志的缺日、重复与旁站记录的漏项、对不上，逐条指到具体日期、具体栏目与所引条款。**
 
@@ -393,6 +392,8 @@ node ../scripts/sync-shared.mjs dsh-site-log-check   # 从 ../_shared 刷新 src
 | `rules/evidence/` | 每条引文的条款核验记录 |
 | `tests/` | vitest；每条规则在 `tests/fixtures/<RULE>/` 下配对正/反夹具 |
 | `samples/quickstart/` | 可复跑的快速样例（输入 + 期望输出） |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-site-log-check-tool-card-2026-12-13.png`：`site_log_check` 在仓内 `samples/quickstart/input/SL-001-unsafe.yaml`（监理日志与旁站记录材料）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入取自仓内 `samples/quickstart` 的提交样例，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 规则包是数据不是代码：改 `rules/*.yaml` 即切换规则集，无需动 TypeScript；规则包在加载期校验，而非被信任。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow）：hero 为 1440×576 的四版 WebP（中英 × 深浅），结构图为手写 SVG（深浅双版），均可重复执行；本插件无 UI，图内只画材料面、规则闸与报告通道。
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-hero-en-light.webp" width="100%" alt="dsh-site-log-check hero: left, the plugin name, its value and 14 cited rules; right, the supervision-period day rail — two stacked logs on 2026-03-01, four hollow missing days from 03-02 to 03-05, SL-001 flagged warn and SL-002 reporting four info findings; below, the real finding card (two logs dated 2026-03-01) and the skipped list (12: 7 checks that cannot run for missing material, 5 that ran with no difference); an empty issue list is not all clear and the reviewer decides">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-tool-card-2026-12-13.png" width="100%" alt="dsh-site-log-check real tool-result card: the site_log_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine site-log check report (5 findings: 1 warn — 2 logs on 2026-03-01; 4 info — missing logs on 2026-03-02..03-05; 12 more checks listed as not-executed because the material lacks the prerequisite or they ran with no difference — every finding carries its clause source and a review suggestion)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>site_log_check</code> tool result — the input is the repo's `samples/quickstart/input/SL-001-unsafe.yaml` (site-log and supervision-record material) and the output is the tool's genuine site-log check report (5 findings: 1 warn — 2 logs on 2026-03-01; 4 info — missing logs on 2026-03-02..03-05; 12 more checks listed as not-executed because the material lacks the prerequisite or they ran with no difference — every finding carries its clause source and a review suggestion). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-site-log-check
 
-Current version `0.3.9`.
+Current version `0.3.10`.
 
 **Point every missing day, duplicate log and uncovered on-site supervision record at the exact date, column and cited clause.**
 
@@ -406,6 +405,8 @@ Layout:
 | `rules/evidence/` | the clause-verification record for every citation |
 | `tests/` | vitest; every rule has a paired compliant/violating fixture under `tests/fixtures/<RULE>/` |
 | `samples/quickstart/` | a re-runnable quickstart (input plus expected output) |
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-site-log-check-tool-card-2026-12-13.png`: `site_log_check` was run for real on the repo's `samples/quickstart/input/SL-001-unsafe.yaml` (site-log and supervision-record material) (locally executing `tool.execute()` + `tool.output.render()`; inputs come from the repo's own `samples/quickstart` samples and the input construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 The rule pack is data, not code: edit `rules/*.yaml` to switch the rule set without touching TypeScript; the pack is validated on load, not trusted. README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow): the hero is a 1440×576 WebP in four variants (zh/en × light/dark), the structure diagram is a hand-written SVG pair (light + dark), and both can be re-run safely; this plugin has no UI, so the figures draw only the material surfaces, rule gates and report channels.
 

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.10] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-site-log-check-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `site_log_check` output on the committed `samples/quickstart/input/SL-001-unsafe.yaml` material (5 findings: 1 warn — 2 logs on 2026-03-01; 4 info — missing logs on 2026-03-02..03-05; 12 checks not executed, each with its clause source and review suggestion). `capture.json` and `screenshots.json` now record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256, plus the input construction. README version lines synced to 0.3.10. The generated hero/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ## [0.3.9] - 2026-12-13
 
 ### Changed
