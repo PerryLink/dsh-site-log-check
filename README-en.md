@@ -7,7 +7,7 @@
 
 # dsh-site-log-check
 
-Current version `0.3.8`.
+Current version `0.3.9`.
 
 **Point every missing day, duplicate log and uncovered on-site supervision record at the exact date, column and cited clause.**
 
@@ -144,9 +144,9 @@ The pack has no `error`-level rule; the reason is in "Standards it follows".
 
 ### Examples
 
-![dsh-site-log-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-demo.gif)
+![dsh-site-log-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 

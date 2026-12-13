@@ -7,7 +7,7 @@
 
 # dsh-site-log-check
 
-当前版本 `0.3.8`。
+当前版本 `0.3.9`。
 
 **把监理日志的缺日、重复与旁站记录的漏项、对不上，逐条指到具体日期、具体栏目与所引条款。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-site-log-check
 
 ## 它是什么
 
-![dsh-site-log-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-demo.gif)
+![dsh-site-log-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-site-log-check/main/docs/assets/dsh-site-log-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-site-log-check` 读取一个工程项目的监理资料——监理服务期、逐日监理日志、声明需要旁站的关键部位与关键工序清单、旁站记录——并按规则库引用的条款逐项核对：同一日历日是否出现两条以上日志、日志日期是否落在服务期内、服务期内哪些日子没有日志、每条日志是否填写了各项栏目与记录人、声明的旁站清单是否存在且每项都有对应的旁站记录、旁站记录是否填写了起止时间且先后顺序正确、关键部位与工序、施工单位、发现的问题及处理情况与签字，以及日志里声明的旁站当日是否有旁站记录对应。报出的都是字面差异，每条差异都带出它依据的条款，供人工复核。
 
