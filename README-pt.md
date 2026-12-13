@@ -6,6 +6,8 @@
 
 # dsh-site-log-check
 
+Versão atual `0.3.10`.
+
 **Aponta cada dia sem registo, cada registo duplicado e cada parte sem fiscalização no local na data, na coluna e na cláusula exatas.**
 
 Um verificador do DeepSeek Harness para engenheiros de fiscalização e diretores de obra: recebe uma exportação legível por máquina do arquivo de fiscalização de uma obra e 14 regras com a cláusula citada devolvem a lista de diferenças literais — sem juízo de conformidade, sem atribuição de responsabilidade e sem alterar o original.

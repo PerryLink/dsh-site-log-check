@@ -6,6 +6,8 @@
 
 # dsh-site-log-check
 
+Versión actual `0.3.10`.
+
 **Señala cada día sin registro, cada registro duplicado y cada parte sin supervisión en sitio en la fecha, la columna y la cláusula exactas.**
 
 Un verificador de DeepSeek Harness para ingenieros de supervisión y directores de obra: se le entrega una exportación legible por máquina del archivo de supervisión de una obra y 14 reglas con la cláusula citada devuelven la lista de diferencias literales — sin dictamen de cumplimiento, sin atribución de responsabilidad y sin tocar el original.
