@@ -31,6 +31,7 @@ interface RuleContext {
   skipped: Skipped[]
   fired: Set<string>
   skipReasons: Map<string, string>
+  isActive(ruleId: string): boolean
   add(ruleId: string, locator: Locator, found: string, expected: string, fix?: string): void
   skip(ruleId: string, reason: string): void
 }
@@ -53,7 +54,7 @@ function basisOf(ruleset: Ruleset, ruleId: string): string {
   return formatBasis(rule.basis, rule.alsoBasis ?? [])
 }
 
-function makeAdd(context: Omit<RuleContext, 'add' | 'skip'>): RuleContext['add'] {
+function makeAdd(context: Omit<RuleContext, 'add' | 'skip' | 'isActive'>): RuleContext['add'] {
   return (ruleId, locator, found, expected, fix) => {
     const rule = ruleById(context.ruleset, ruleId)
     const issue: Issue = {
@@ -107,7 +108,7 @@ function checkOnePerDay(context: RuleContext): void {
   }
   const period = servicePeriod(context.input)
   if (period === undefined) {
-    context.skip(`${ruleId}-period`, '材料未提供 project.serviceStart / serviceEnd，未核对日志日期是否落在监理服务期内')
+    context.skip(ruleId, '材料未提供 project.serviceStart / serviceEnd，未核对日志日期是否落在监理服务期内')
     return
   }
   for (const entry of dated) {
@@ -170,13 +171,16 @@ function checkLogFields(context: RuleContext): void {
     { ruleId: 'SL-006', field: 'issues', label: '当日存在的问题及处理情况', defaultField: 'issues' },
   ]
   for (const spec of specs) {
+    if (!context.isActive(spec.ruleId)) continue
+    const rule = ruleById(context.ruleset, spec.ruleId)
+    const configuredField = typeof rule.params.field === 'string' && rule.params.field !== '' ? rule.params.field : spec.defaultField
     const dated = context.input.logs
     if (dated.length === 0) {
       context.skip(spec.ruleId, '材料中没有监理日志条目')
       continue
     }
     for (const entry of dated) {
-      const value = entry[spec.field]
+      const value = (entry as unknown as Record<string, unknown>)[configuredField]
       if (typeof value === 'string' && value.trim() !== '') continue
       context.add(
         spec.ruleId,
@@ -297,7 +301,7 @@ function checkOnsiteIssues(context: RuleContext): void {
   const rule = ruleById(context.ruleset, ruleId)
   const field = typeof rule.params.field === 'string' ? rule.params.field : 'issues'
   for (const [index, record] of context.input.onsite.entries()) {
-    const value = field === 'issues' ? record.issues : undefined
+    const value = (record as unknown as Record<string, unknown>)[field]
     if (typeof value === 'string' && value.trim() !== '') continue
     context.add(
       ruleId,
@@ -413,29 +417,30 @@ function checkOnsiteIdentity(context: RuleContext): void {
     context.skip(ruleId, '材料中没有旁站记录')
     return
   }
+  const fields = paramStrings(ruleById(context.ruleset, ruleId), 'fields', ['keyWork', 'contractor'])
   for (const [index, record] of context.input.onsite.entries()) {
     const locator = locatorOfOnsite(record, index)
-    if ((record.keyWork ?? '').trim() === '') {
+    if (fields.includes('keyWork') && (record.keyWork ?? '').trim() === '') {
       context.add(ruleId, locator, '旁站记录未写明关键部位、关键工序', '表 A.0.6 要求填写旁站的关键部位、关键工序', '补录工序名称')
     }
-    if ((record.contractor ?? '').trim() === '') {
+    if (fields.includes('contractor') && (record.contractor ?? '').trim() === '') {
       context.add(ruleId, locator, '旁站记录未写明施工单位', '表 A.0.6 要求填写施工单位', '补录施工单位')
     }
   }
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkOnePerDay,
-  checkCoverage,
-  checkLogFields,
-  checkRecorder,
-  checkKeyWorkDeclared,
-  checkOnsiteTimes,
-  checkOnsiteIssues,
-  checkOnsiteSignatures,
-  checkKeyWorkCoverage,
-  checkLogOnsiteConsistency,
-  checkOnsiteIdentity,
+const CHECKERS: readonly { ids: readonly string[]; run: (context: RuleContext) => void }[] = [
+  { ids: ['SL-001'], run: checkOnePerDay },
+  { ids: ['SL-002'], run: checkCoverage },
+  { ids: ['SL-003', 'SL-004', 'SL-005', 'SL-006'], run: checkLogFields },
+  { ids: ['SL-007'], run: checkRecorder },
+  { ids: ['SL-008'], run: checkKeyWorkDeclared },
+  { ids: ['SL-009'], run: checkOnsiteTimes },
+  { ids: ['SL-010'], run: checkOnsiteIssues },
+  { ids: ['SL-011'], run: checkOnsiteSignatures },
+  { ids: ['SL-012'], run: checkKeyWorkCoverage },
+  { ids: ['SL-013'], run: checkLogOnsiteConsistency },
+  { ids: ['SL-014'], run: checkOnsiteIdentity },
 ]
 
 /**
@@ -456,15 +461,21 @@ export function runCheck(input: SiteLogInput, ruleset: Ruleset, options: CheckOp
     fired: new Set<string>(),
     skipReasons: new Map<string, string>(),
   }
+  const isActive = (ruleId: string): boolean =>
+    !disabled.has(ruleId) && (only.size === 0 || only.has(ruleId))
   const context: RuleContext = {
     ...base,
+    isActive,
     add: makeAdd(base),
     skip: (ruleId, reason) => {
       base.skipReasons.set(ruleId, reason)
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  for (const checker of CHECKERS) {
+    if (!checker.ids.some((id) => isActive(id))) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -474,11 +485,6 @@ export function runCheck(input: SiteLogInput, ruleset: Ruleset, options: CheckOp
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || base.skipReasons.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))

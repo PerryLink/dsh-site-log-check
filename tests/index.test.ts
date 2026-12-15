@@ -227,6 +227,38 @@ describe('skipped reporting', () => {
     expect(entries[0]?.reason).toContain('禁用')
     expect(entries[0]?.reason).toContain('本机构实施细则')
   })
+
+  it('does not execute disabled or unselected rules', async () => {
+    const ruleset = await loadPack()
+    const material = await readFile(join(fixturesRoot, 'SL-003', 'SL-003-unsafe.yaml'), 'utf8')
+    const input = parseMaterial(material, 'SL-003-unsafe.yaml')
+    const disabled = runCheck(input, ruleset, runOptions({ disabledRules: ['SL-003'] }))
+    expect(issuesOf(disabled, 'SL-003')).toHaveLength(0)
+    const selected = runCheck(input, ruleset, runOptions({ onlyRules: ['SL-004'] }))
+    expect(issuesOf(selected, 'SL-003')).toHaveLength(0)
+  })
+
+  it('reads the configured field for SL-003 instead of the hard-coded one', async () => {
+    const material = [
+      ...PERIOD,
+      'logs:',
+      '  - date: "2026-03-01"',
+      '    progress: x',
+      '    supervision: y',
+      '    issues: z',
+      '    recorder: 张监理',
+    ].join('\n')
+    const report = await runFixture(material, 'inline', { 'SL-003': { field: 'recorder' } })
+    expect(issuesOf(report, 'SL-003')).toHaveLength(0)
+  })
+
+  it('does not list an executed-clean rule as skipped', async () => {
+    const ruleset = await loadPack()
+    const input = parseMaterial([...PERIOD, 'logs:', ...goodLog('2026-03-01')].join('\n'), 'inline')
+    const report = runCheck(input, ruleset, runOptions())
+    expect(report.skipped.find((entry) => entry.rule === 'SL-003')).toBeUndefined()
+    expect(report.skipped.find((entry) => entry.rule === 'SL-004')).toBeUndefined()
+  })
 })
 
 describe('report rendering', () => {
