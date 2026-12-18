@@ -6,13 +6,13 @@
 
 # dsh-site-log-check
 
-当前版本 `0.3.11`。
+当前版本 `0.3.12`。
 
 **把监理日志的缺日、重复与旁站记录的漏项、对不上，逐条指到具体日期、具体栏目与所引条款。**
 
 面向监理工程师与总监代表的 DeepSeek Harness 检查插件：读一份机器可读的监理资料导出，套用 14 条带条款出处的规则，只列字面差异——不下合规结论、不认定责任、不改原件。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
