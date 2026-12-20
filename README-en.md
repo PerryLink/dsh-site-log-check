@@ -6,7 +6,7 @@
 
 # dsh-site-log-check
 
-Current version `0.3.12`.
+Current version `0.3.13`.
 
 **Point every missing day, duplicate log and uncovered on-site supervision record at the exact date, column and cited clause.**
 

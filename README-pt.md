@@ -6,7 +6,7 @@
 
 # dsh-site-log-check
 
-Versão atual `0.3.12`.
+Versão atual `0.3.13`.
 
 **Aponta cada dia sem registo, cada registo duplicado e cada parte sem fiscalização no local na data, na coluna e na cláusula exatas.**
 

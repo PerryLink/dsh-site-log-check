@@ -6,7 +6,7 @@
 
 # dsh-site-log-check
 
-Versión actual `0.3.12`.
+Versión actual `0.3.13`.
 
 **Señala cada día sin registro, cada registro duplicado y cada parte sin supervisión en sitio en la fecha, la columna y la cláusula exactas.**
 
