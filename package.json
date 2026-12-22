@@ -1,6 +1,6 @@
 {
   "name": "dsh-site-log-check",
-  "version": "0.3.14",
+  "version": "0.3.15",
   "description": "核对工程监理日志跨日连续性与旁站监理记录覆盖情况，依据 GB/T 50319-2013 等公开文件输出带条款出处的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
