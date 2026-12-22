@@ -1,7 +1,7 @@
 {
   "name": "dsh-site-log-check",
   "version": "0.3.14",
-  "description": "监理日志跨日连续性与旁站覆盖提示（依据 GB/T 50319-2013 等公开文件，仅提示差异，不作出定性结论）",
+  "description": "核对工程监理日志跨日连续性与旁站监理记录覆盖情况，依据 GB/T 50319-2013 等公开文件输出带条款出处的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,7 +26,8 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
-    "docs/assets/quickstart.png",
+    "docs/*.md",
+    "docs/assets/*",
     "samples",
     "TROUBLESHOOTING.md"
   ],
@@ -65,8 +66,9 @@
     "dsh",
     "dsh-plugin",
     "cordis",
-    "site",
-    "log"
+    "site-log",
+    "supervision",
+    "construction"
   ],
   "author": {
     "name": "PerryLink"
