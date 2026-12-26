@@ -39,12 +39,17 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline re
 3. Verify installation and run the bundled sample:
 
    ```sh
+   # macOS / Linux
    dsh --profile <name> --dump-config | grep 'dsh-site-log-check'
+   # Windows PowerShell
+   dsh --profile <name> --dump-config | Select-String 'dsh-site-log-check'
    pnpm install && pnpm run build
    node samples/quickstart/run.mjs
    ```
 
    Running the sample (`samples/quickstart/input/SL-001-unsafe.yaml`) outputs `site_log_check: 5 issue(s) — error 0, warn 1, info 4` and `skipped: 12`.
+
+   **First-run chat prompt:** *"Run `site_log_check` on `samples/quickstart/input/SL-001-unsafe.yaml` to flag missing recorder names, witnessing signatures, or date gaps."*
 
 ![dsh-site-log-check quickstart output](docs/assets/quickstart.png)
 
@@ -130,6 +135,20 @@ pnpm install
 pnpm run check   # typecheck + test + check:citations + check:readmes + verify:self-contained + check:lockfile
 pnpm run build
 ```
+
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/SL-001-unsafe.yaml`)*
+
+
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/SL-001-unsafe.yaml`)*
+
 
 Licensed under [Apache License 2.0](LICENSE).
 
