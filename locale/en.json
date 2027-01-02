@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Site supervision log check",
-    "description": "Point every missing day, duplicate log and uncovered on-site supervision record at the exact date, column and cited clause."
+    "description": "Point every missing day, duplicate log and uncovered on-site supervision record at the exact date, column and cited clause.",
+    "detail": "docs/MARKET-en.md"
   }
 }
